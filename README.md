@@ -37,6 +37,7 @@ aliyun:
       instance_id: "i-xxxxxxxxxxxxxxxx"     # 实例ID
       type: "ecs"                           # 实例类型：ecs 或 lightweight
       password: "your_password"             # webhook验证密码，留空则不验证
+      force_reboot: false                   # true为强制重启，false为普通重启
 ```
 
 ### 3. 运行
@@ -115,6 +116,7 @@ curl -X POST http://localhost:8080/webhook/restart \
   - `instance_id`: 阿里云实例ID
   - `type`: 实例类型，目前支持 `ecs`（ECS服务器）和 `lightweight`（轻量云服务器，预留）
   - `password`: webhook验证密码，留空则不验证
+  - `force_reboot`: 是否强制重启，默认 `false`。`true` 为强制重启（类似断电重启），`false` 为普通重启（等待系统正常关机）
 
 ## Docker部署
 

@@ -30,8 +30,9 @@ type AliyunConfig struct {
 type InstanceConfig struct {
 	Name       string `yaml:"name"`
 	InstanceID string `yaml:"instance_id"`
-	Type       string `yaml:"type"`     // ecs 或 lightweight
-	Password   string `yaml:"password"` // webhook 验证密码，为空则不验证
+	Type       string `yaml:"type"`         // ecs 或 lightweight
+	Password   string `yaml:"password"`     // webhook 验证密码，为空则不验证
+	ForceReboot bool  `yaml:"force_reboot"` // 是否强制重启，默认 false
 }
 
 // LoadConfig 从文件加载配置
@@ -61,10 +62,11 @@ func GenerateDefaultConfig(path string) error {
 			RegionID:        "cn-hangzhou",
 			Instances: []InstanceConfig{
 				{
-					Name:       "my-ecs-server",
-					InstanceID: "i-xxxxxxxxxxxxxxxx",
-					Type:       "ecs",
-					Password:   "your_password", // 留空则不验证密码
+					Name:        "my-ecs-server",
+					InstanceID:  "i-xxxxxxxxxxxxxxxx",
+					Type:        "ecs",
+					Password:    "your_password", // 留空则不验证密码
+					ForceReboot: false,           // true 为强制重启，false 为普通重启
 				},
 			},
 		},

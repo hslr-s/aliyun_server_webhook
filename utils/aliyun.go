@@ -7,7 +7,7 @@ import (
 )
 
 // RebootECSInstance 重启ECS实例
-func RebootECSInstance(accessKeyID, accessKeySecret, regionID, instanceID string) error {
+func RebootECSInstance(accessKeyID, accessKeySecret, regionID, instanceID string, forceReboot bool) error {
 	// 创建ECS客户端
 	client, err := ecs.NewClientWithAccessKey(regionID, accessKeyID, accessKeySecret)
 	if err != nil {
@@ -17,7 +17,11 @@ func RebootECSInstance(accessKeyID, accessKeySecret, regionID, instanceID string
 	// 创建重启请求
 	request := ecs.CreateRebootInstanceRequest()
 	request.InstanceId = instanceID
-	request.ForceStop = "false"
+	if forceReboot {
+		request.ForceStop = "true"
+	} else {
+		request.ForceStop = "false"
+	}
 
 	// 发送请求
 	response, err := client.RebootInstance(request)

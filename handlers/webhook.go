@@ -70,6 +70,7 @@ func (h *WebhookHandler) HandleRestart(c *gin.Context) {
 			h.Config.Aliyun.AccessKeySecret,
 			h.Config.Aliyun.RegionID,
 			instanceConfig.InstanceID,
+			instanceConfig.ForceReboot,
 		)
 	case "lightweight":
 		err = utils.RebootLightweightInstance(
