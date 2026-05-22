@@ -40,6 +40,10 @@ aliyun:
 ### 3. 运行
 
 ```bash
+# 使用Makefile
+make run
+
+# 或直接运行
 go run main.go
 ```
 
@@ -107,18 +111,47 @@ curl -X POST http://localhost:8080/webhook/restart \
   - `instance_id`: 阿里云实例ID
   - `type`: 实例类型，目前支持 `ecs`（ECS服务器）和 `lightweight`（轻量云服务器，预留）
 
+## Docker部署
+
+### 使用Docker
+
+```bash
+# 构建镜像
+docker build -t aliyun-webhook .
+
+# 运行容器
+docker run -d -p 8080:8080 -v $(pwd)/conf:/app/conf aliyun-webhook
+```
+
+### 使用Docker Compose
+
+```bash
+# 启动服务
+docker-compose up -d
+
+# 查看日志
+docker-compose logs -f
+
+# 停止服务
+docker-compose down
+```
+
 ## 项目结构
 
 ```
 aliyun_server_webhook/
 ├── main.go                 # 程序入口
 ├── go.mod                  # Go模块文件
+├── Dockerfile              # Docker构建文件
+├── docker-compose.yml      # Docker Compose配置
+├── .gitignore              # Git忽略文件
 ├── conf/                   # 配置文件目录
 │   └── config.yaml         # 配置文件
 ├── config/                 # 配置加载模块
 │   └── config.go           # 配置结构定义和加载函数
 ├── handlers/               # HTTP处理器
-│   └── webhook.go          # Webhook处理逻辑
+│   ├── webhook.go          # Webhook处理逻辑
+│   └── webhook_test.go     # 单元测试
 ├── utils/                  # 工具函数
 │   └── aliyun.go           # 阿里云API调用封装
 └── README.md               # 本文档
@@ -141,6 +174,18 @@ aliyun_server_webhook/
 ### 添加其他阿里云操作
 
 项目结构已预留扩展空间，可以在 `utils/aliyun.go` 中添加更多阿里云API调用函数。
+
+## 测试
+
+运行单元测试：
+
+```bash
+# 使用Makefile
+make test
+
+# 或直接运行
+go test ./...
+```
 
 ## 常见问题
 
