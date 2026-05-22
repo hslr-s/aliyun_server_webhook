@@ -31,10 +31,10 @@ server:
 aliyun:
   access_key_id: "your_access_key_id"       # 阿里云AccessKey ID
   access_key_secret: "your_access_key_secret" # 阿里云AccessKey Secret
-  region_id: "cn-hangzhou"                  # 实例所在地域
   instances:
     - name: "my-ecs-server"                 # 实例名称（用于webhook请求）
       instance_id: "i-xxxxxxxxxxxxxxxx"     # 实例ID
+      region_id: "cn-hangzhou"              # 实例所在地域
       type: "ecs"                           # 实例类型：ecs 或 lightweight
       password: "your_password"             # webhook验证密码，留空则不验证
       force_reboot: false                   # true为强制重启，false为普通重启
@@ -109,11 +109,11 @@ curl -X POST http://localhost:8080/webhook/restart \
 
 ### 阿里云配置 (aliyun)
 - `access_key_id`: 阿里云AccessKey ID
-- `access_key_secret`: 阿里云AccessKey Secret  
-- `region_id`: 实例所在地域，如 `cn-hangzhou`、`cn-beijing` 等
+- `access_key_secret`: 阿里云AccessKey Secret
 - `instances`: 实例列表
   - `name`: 实例名称，用于webhook请求中的标识
   - `instance_id`: 阿里云实例ID
+  - `region_id`: 实例所在地域，如 `cn-hangzhou`、`cn-beijing`、`cn-shanghai` 等
   - `type`: 实例类型，目前支持 `ecs`（ECS服务器）和 `lightweight`（轻量云服务器，预留）
   - `password`: webhook验证密码，留空则不验证
   - `force_reboot`: 是否强制重启，默认 `false`。`true` 为强制重启（类似断电重启），`false` 为普通重启（等待系统正常关机）

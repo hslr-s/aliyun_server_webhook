@@ -68,7 +68,7 @@ func (h *WebhookHandler) HandleRestart(c *gin.Context) {
 		err = utils.RebootECSInstance(
 			h.Config.Aliyun.AccessKeyID,
 			h.Config.Aliyun.AccessKeySecret,
-			h.Config.Aliyun.RegionID,
+			instanceConfig.RegionID,
 			instanceConfig.InstanceID,
 			instanceConfig.ForceReboot,
 		)
@@ -76,7 +76,7 @@ func (h *WebhookHandler) HandleRestart(c *gin.Context) {
 		err = utils.RebootLightweightInstance(
 			h.Config.Aliyun.AccessKeyID,
 			h.Config.Aliyun.AccessKeySecret,
-			h.Config.Aliyun.RegionID,
+			instanceConfig.RegionID,
 			instanceConfig.InstanceID,
 		)
 	default:

@@ -22,17 +22,17 @@ type ServerConfig struct {
 type AliyunConfig struct {
 	AccessKeyID     string           `yaml:"access_key_id"`
 	AccessKeySecret string           `yaml:"access_key_secret"`
-	RegionID        string           `yaml:"region_id"`
 	Instances       []InstanceConfig `yaml:"instances"`
 }
 
 // InstanceConfig 实例配置
 type InstanceConfig struct {
-	Name       string `yaml:"name"`
-	InstanceID string `yaml:"instance_id"`
-	Type       string `yaml:"type"`         // ecs 或 lightweight
-	Password   string `yaml:"password"`     // webhook 验证密码，为空则不验证
-	ForceReboot bool  `yaml:"force_reboot"` // 是否强制重启，默认 false
+	Name        string `yaml:"name"`
+	InstanceID  string `yaml:"instance_id"`
+	RegionID    string `yaml:"region_id"`    // 实例所在地域
+	Type        string `yaml:"type"`         // ecs 或 lightweight
+	Password    string `yaml:"password"`     // webhook 验证密码，为空则不验证
+	ForceReboot bool   `yaml:"force_reboot"` // 是否强制重启，默认 false
 }
 
 // LoadConfig 从文件加载配置
@@ -59,14 +59,14 @@ func GenerateDefaultConfig(path string) error {
 		Aliyun: AliyunConfig{
 			AccessKeyID:     "your_access_key_id",
 			AccessKeySecret: "your_access_key_secret",
-			RegionID:        "cn-hangzhou",
 			Instances: []InstanceConfig{
 				{
 					Name:        "my-ecs-server",
 					InstanceID:  "i-xxxxxxxxxxxxxxxx",
+					RegionID:    "cn-hangzhou",       // 实例所在地域
 					Type:        "ecs",
-					Password:    "your_password", // 留空则不验证密码
-					ForceReboot: false,           // true 为强制重启，false 为普通重启
+					Password:    "your_password",     // 留空则不验证密码
+					ForceReboot: false,               // true 为强制重启，false 为普通重启
 				},
 			},
 		},
