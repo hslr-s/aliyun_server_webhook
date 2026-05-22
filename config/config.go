@@ -20,9 +20,9 @@ type ServerConfig struct {
 
 // AliyunConfig 阿里云配置
 type AliyunConfig struct {
-	AccessKeyID     string          `yaml:"access_key_id"`
-	AccessKeySecret string          `yaml:"access_key_secret"`
-	RegionID        string          `yaml:"region_id"`
+	AccessKeyID     string           `yaml:"access_key_id"`
+	AccessKeySecret string           `yaml:"access_key_secret"`
+	RegionID        string           `yaml:"region_id"`
 	Instances       []InstanceConfig `yaml:"instances"`
 }
 
@@ -30,7 +30,8 @@ type AliyunConfig struct {
 type InstanceConfig struct {
 	Name       string `yaml:"name"`
 	InstanceID string `yaml:"instance_id"`
-	Type       string `yaml:"type"` // ecs 或 lightweight
+	Type       string `yaml:"type"`     // ecs 或 lightweight
+	Password   string `yaml:"password"` // webhook 验证密码，为空则不验证
 }
 
 // LoadConfig 从文件加载配置
@@ -52,7 +53,7 @@ func LoadConfig(path string) (*Config, error) {
 func GenerateDefaultConfig(path string) error {
 	defaultConfig := Config{
 		Server: ServerConfig{
-			Port: 8080,
+			Port: 3026,
 		},
 		Aliyun: AliyunConfig{
 			AccessKeyID:     "your_access_key_id",
@@ -63,6 +64,7 @@ func GenerateDefaultConfig(path string) error {
 					Name:       "my-ecs-server",
 					InstanceID: "i-xxxxxxxxxxxxxxxx",
 					Type:       "ecs",
+					Password:   "your_password", // 留空则不验证密码
 				},
 			},
 		},

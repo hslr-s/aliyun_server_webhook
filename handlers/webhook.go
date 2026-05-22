@@ -12,6 +12,7 @@ import (
 // RestartRequest 重启请求结构
 type RestartRequest struct {
 	InstanceName string `json:"instance_name" binding:"required"`
+	Password     string `json:"password"` // 验证密码，如果实例配置了密码则必填
 }
 
 // WebhookHandler webhook处理器
@@ -48,6 +49,14 @@ func (h *WebhookHandler) HandleRestart(c *gin.Context) {
 	if instanceConfig == nil {
 		c.JSON(http.StatusNotFound, gin.H{
 			"error": "Instance not found: " + req.InstanceName,
+		})
+		return
+	}
+
+	// 验证密码（如果实例配置了密码）
+	if instanceConfig.Password != "" && instanceConfig.Password != req.Password {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Invalid password",
 		})
 		return
 	}

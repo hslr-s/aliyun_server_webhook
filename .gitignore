@@ -27,3 +27,4 @@ vendor/
 
 # Config file with real credentials
 conf/config.yaml
+.history

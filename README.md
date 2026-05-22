@@ -7,6 +7,7 @@
 - 通过Webhook HTTP POST请求重启阿里云ECS实例
 - 支持多实例配置，每个实例有独立的名称标识
 - 支持ECS和轻量云两种实例类型（轻量云为预留接口）
+- 支持密码验证，每个实例可配置独立密码
 - 自动生成默认配置文件，简化初始设置
 - 简单的JSON请求格式，易于集成到各种监控和自动化系统
 
@@ -35,6 +36,7 @@ aliyun:
     - name: "my-ecs-server"                 # 实例名称（用于webhook请求）
       instance_id: "i-xxxxxxxxxxxxxxxx"     # 实例ID
       type: "ecs"                           # 实例类型：ecs 或 lightweight
+      password: "your_password"             # webhook验证密码，留空则不验证
 ```
 
 ### 3. 运行
@@ -68,7 +70,8 @@ curl -X POST http://localhost:8080/webhook/restart \
 **请求格式**:
 ```json
 {
-  "instance_name": "string"  // 必填，配置文件中定义的实例名称
+  "instance_name": "string",  // 必填，配置文件中定义的实例名称
+  "password": "string"        // 如果实例配置了密码则必填，否则可省略
 }
 ```
 
@@ -92,6 +95,7 @@ curl -X POST http://localhost:8080/webhook/restart \
 
 **错误码**:
 - `400 Bad Request`: 请求参数错误或实例类型不支持
+- `401 Unauthorized`: 密码验证失败
 - `404 Not Found`: 找不到指定的实例
 - `500 Internal Server Error`: 阿里云API调用失败
 
@@ -110,6 +114,7 @@ curl -X POST http://localhost:8080/webhook/restart \
   - `name`: 实例名称，用于webhook请求中的标识
   - `instance_id`: 阿里云实例ID
   - `type`: 实例类型，目前支持 `ecs`（ECS服务器）和 `lightweight`（轻量云服务器，预留）
+  - `password`: webhook验证密码，留空则不验证
 
 ## Docker部署
 
@@ -161,7 +166,8 @@ aliyun_server_webhook/
 
 1. **AccessKey安全**: 请妥善保管阿里云AccessKey，不要泄露给他人
 2. **网络访问**: 建议在内网环境使用，或通过防火墙限制访问IP
-3. **请求验证**: 当前版本未实现请求签名验证，生产环境建议添加验证机制
+3. **密码验证**: 建议为每个实例配置独立的密码，防止未授权访问
+4. **密码安全**: 配置文件中的密码应妥善保管，避免泄露
 
 ## 扩展说明
 
