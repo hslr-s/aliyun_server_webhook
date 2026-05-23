@@ -1,4 +1,4 @@
-.PHONY: build run test clean docker-build docker-run
+.PHONY: build run test clean docker-build docker-run docker-multiarch-build docker-multiarch-push
 
 # 编译项目
 build:
@@ -19,6 +19,14 @@ clean:
 # 构建Docker镜像
 docker-build:
 	docker build -t aliyun-webhook .
+
+# 构建多平台镜像
+docker-multiarch-build:
+	./scripts/build-docker.sh
+
+# 构建并推送多平台镜像
+docker-multiarch-push:
+	./scripts/build-docker.sh --push
 
 # 使用Docker运行
 docker-run:
