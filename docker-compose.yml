@@ -1,10 +1,26 @@
-version: '3.8'
-
 services:
-  webhook:
-    build: .
+  website-probe:
+    # build: .
+    image: hslr/website-probe:1.1.0
+    container_name: website-probe
     ports:
-      - "8080:8080"
+      - "3027:3027"
     volumes:
-      - ./conf:/app/conf
+      - ./website-probe/data:/app/data
+      - ./website-probe/configs/config.yml:/app/configs/config.yml:ro
+    restart: unless-stopped
+    # healthcheck:
+    #   test: ["CMD", "wget", "-q", "--spider", "http://localhost:3027/health"]
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 3
+    #   start_period: 10s
+
+  aliyun-server-webhook:
+    image: docker.cnb.cool/hslr-s/docker_image_collection/aliyun_server_webhook:latest
+    container_name: aliyun-server-webhook
+    ports:
+      - "3028:3028"
+    volumes:
+      - ./aliyun-server-webhook/conf:/app/conf
     restart: unless-stopped
